@@ -1,0 +1,6 @@
+node_modules/
+dist/
+reports/
+.env.local
+fixtures/.auth/
+playwright/.cache/
