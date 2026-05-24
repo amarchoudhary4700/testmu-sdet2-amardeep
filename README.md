@@ -33,7 +33,7 @@
 - Single repo, single framework, shared contracts
 - API-first setup: test data created via REST, never via UI clicks
 - UI for what only UI can verify: rendering, flows, user-facing state
-- Every test is independently runnable and leaves no side-effects
+- Every test is independently and leaves no side-effects
 
 ---
 
