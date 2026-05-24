@@ -1,0 +1,43 @@
+{
+  "validSuites": [
+    {
+      "id": "standard-suite",
+      "name": "Regression Suite Alpha",
+      "description": "Core regression coverage for the test management flows",
+      "projectId": "proj-001"
+    },
+    {
+      "id": "minimal-suite",
+      "name": "Smoke",
+      "description": ""
+    },
+    {
+      "id": "long-name-suite",
+      "name": "A Suite With A Reasonably Long Name That Should Still Be Valid Input",
+      "description": "Edge case for name length"
+    }
+  ],
+  "invalidSuites": [
+    {
+      "id": "empty-name",
+      "name": "",
+      "description": "Has description but no name",
+      "expectedError": "Suite name is required",
+      "expectedField": "name"
+    },
+    {
+      "id": "name-too-long",
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "description": "",
+      "expectedError": "Suite name must be 255 characters or fewer",
+      "expectedField": "name"
+    },
+    {
+      "id": "whitespace-only-name",
+      "name": "     ",
+      "description": "",
+      "expectedError": "Suite name is required",
+      "expectedField": "name"
+    }
+  ]
+}

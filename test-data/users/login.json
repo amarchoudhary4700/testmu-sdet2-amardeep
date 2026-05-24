@@ -1,0 +1,60 @@
+{
+  "validUsers": [
+    {
+      "id": "valid-admin",
+      "email": "admin@testmu.ai",
+      "password": "Admin@TestMu2024",
+      "role": "admin",
+      "expectedLandingPage": "/dashboard"
+    },
+    {
+      "id": "valid-member",
+      "email": "member@testmu.ai",
+      "password": "Member@TestMu2024",
+      "role": "member",
+      "expectedLandingPage": "/dashboard"
+    }
+  ],
+  "invalidCredentials": [
+    {
+      "id": "wrong-password",
+      "email": "admin@testmu.ai",
+      "password": "WrongPassword123",
+      "expectedError": "Invalid email or password"
+    },
+    {
+      "id": "nonexistent-user",
+      "email": "ghost@nobody.com",
+      "password": "AnyPassword123",
+      "expectedError": "Invalid email or password"
+    },
+    {
+      "id": "empty-password",
+      "email": "admin@testmu.ai",
+      "password": "",
+      "expectedError": "Password is required"
+    }
+  ],
+  "validationCases": [
+    {
+      "id": "invalid-email-format",
+      "email": "not-an-email",
+      "password": "Password123",
+      "expectedFieldError": "email",
+      "expectedMessage": "Please enter a valid email address"
+    },
+    {
+      "id": "empty-email",
+      "email": "",
+      "password": "Password123",
+      "expectedFieldError": "email",
+      "expectedMessage": "Email is required"
+    },
+    {
+      "id": "sql-injection-attempt",
+      "email": "'; DROP TABLE users; --",
+      "password": "anything",
+      "expectedError": "Invalid email or password"
+    }
+  ]
+}

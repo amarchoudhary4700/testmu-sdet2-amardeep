@@ -1,23 +1,24 @@
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
+import fs from 'fs';
 
-const authFile = path.join(__dirname, '.auth/user.json');
+export const AUTH_FILE = path.join(__dirname, '.auth/user.json');
 
-/**
- * Auth setup — runs once before UI/E2E projects.
- * Logs in via the UI once, saves storageState (cookies + localStorage).
- * All downstream tests reuse this session — no login per test.
- */
-setup('authenticate', async ({ page }) => {
-  await page.goto('/login');
+setup('authenticate admin user', async ({ page }) => {
+  // Ensure .auth directory exists
+  fs.mkdirSync(path.dirname(AUTH_FILE), { recursive: true });
 
-  await page.getByLabel('Email').fill(process.env.ADMIN_EMAIL ?? '');
-  await page.getByLabel('Password').fill(process.env.ADMIN_PASSWORD ?? '');
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.goto();
+  await page.getByText('Login').click();
 
-  // Wait for post-login state — adjust selector to match your app
-  await expect(page.getByTestId('dashboard-header')).toBeVisible();
+  await page.getByPlaceholder('Enter your email').fill(process.env.ADMIN_EMAIL ?? '');
+  await page.getByRole('button', {name: 'Continue'}).click();
+  await page.getByPlaceholder('password').fill(process.env.ADMIN_PASSWORD ?? '');
+  await page.getByText('Login').click();
 
-  // Save session to disk — reused by all UI/E2E tests
-  await page.context().storageState({ path: authFile });
+  // Confirm we're on the dashboard before saving session
+  await expect(page.locator('.top__nav__product__title h1')).toBeVisible({ timeout: 15_000 });
+
+  await page.context().storageState({ path: AUTH_FILE });
+  console.log(`[auth-setup] Session saved to ${AUTH_FILE}`);
 });

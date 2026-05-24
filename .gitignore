@@ -1,6 +1,10 @@
 node_modules/
 dist/
-reports/
+reports/html/
+reports/test-results/
+reports/allure-results/
+reports/junit.xml
+reports/results.json
 .env.local
 fixtures/.auth/
 playwright/.cache/

@@ -1,0 +1,15 @@
+{
+  "projects": [
+    {
+      "id": "proj-001",
+      "name": "TestMu Core",
+      "description": "Main product regression project"
+    },
+    {
+      "id": "proj-002",
+      "name": "TestMu API",
+      "description": "API-layer integration project"
+    }
+  ],
+  "note": "These are shared project seeds assumed to exist on staging. Create via global.setup.ts if they don't exist."
+}
